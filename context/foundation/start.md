@@ -140,3 +140,20 @@ Pytania podważające i odpowiedzi człowieka:
 ## Pierwszy kawałek
 
 - pierwsza-wersja-dziennika
+
+## Lista końcowa
+
+1. Technologia: zwykła strona (HTML, CSS i JavaScript) bez serwera aplikacji i bez bazy; biegi zapisują się w przeglądarce telefonu.
+2. Uruchomienie lokalne: `npm start`. Polecenie sprawdzające `npm run verify`: obliczenia i kontrola kodu przechodzą, ale 2 testy ekranu w przeglądarce nie ruszają, bo na komputerze Factory brakuje bibliotek systemowych przeglądarki testowej (potrzebne polecenie roota, niżej).
+3. Roadmapa: jeden kawałek, S-01 (pierwsza-wersja-dziennika): wpis biegu, tempo, suma tygodnia i zapis po ponownym otwarciu. Polecany pierwszy kawałek: S-01.
+4. Scenariusz pierwszej wersji: (1) wpisujesz datę, 5,2 km i 28:36 i widzisz na liście tempo 5:30 min/km; (2) wpisujesz 5,2 km, 8 km i 10,3 km z jednego tygodnia i widzisz sumę 23,5 km.
+5. Pytania rozstrzygnięte przez agenta: 21 linii w `## Pytania do człowieka` w `start.md` (część widoczna w aplikacji: ekran z prototypu, hosting Cloudflare Workers w darmowym planie, produkcja publiczna bez logowania).
+6. Czas i koszt kroków: sekcja `## Koszty kroków` w `start.md` (sześć kroków z modelem, razem około 3,1 USD).
+7. Repo: https://github.com/luke-maestro/test-mam-tego-dosc-20261211-071750
+
+Żeby cała roadmapa poszła bez ciebie, przygotuj:
+- nic z pól „Potrzebuje” roadmapy (S-01: nic)
+- darmowe konto Cloudflare do pierwszego „Wdrażamy” (zbierze je to „Wdrażamy”, nie ten start)
+- biblioteki systemowe przeglądarki testowej: jedno polecenie roota w terminalu Hostingera, bez niego testy ekranu nie przejdą
+
+Gotowa wiadomość po posiedzeniu dostępów: `zrób S-01`
