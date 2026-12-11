@@ -72,6 +72,8 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: inne · krok: szkielet · pytanie: czy zostawić stronę prototypu bez zmian jako szkielet, skoro ma zmyślone biegi i dopisek „Prototyp” (widoczne) · rekomendacja: tak, kopia bajt w bajt do `public/index.html` (suma z `akceptacja.md`); zmyślone biegi, zapis w przeglądarce i obliczenia wydzielone do testów wprowadzają kawałki roadmapy · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: szkielet · pytanie: czy dodać do projektu `wrangler` i workflow wdrożenia w szkielecie, skoro hosting jest wybrany, a konta jeszcze nie ma (technika) · rekomendacja: nie; dodaje się tylko `wrangler.jsonc` (sprawdzony próbnym uruchomieniem), a pakiet i workflow dodaje kawałek wdrożenia po pierwszym „Wdrażamy”; sprawa zapisana w rejestrze ograniczeń jako D-002 · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: szkielet · pytanie: jakie polecenie wpisać do `## Testy w CI`, skoro aplikacja nie ma usług lokalnych (technika) · rekomendacja: `npm run test:uslugi`, które uruchamia pliki `test/uslugi/*.test.mjs` i dziś kończy się kodem 0 z komunikatem, że ich nie ma; sekcji `## Usługi testów` nie ma, bo nie ma usług · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: roadmapa · pytanie: na ile kawałków dzielimy pierwszą wersję, skoro opis nie ma części „Pierwsza wersja i następne kawałki” (technika) · rekomendacja: jeden kawałek (pierwsza wersja z opisu) z dwiema fazami, US-01 i US-02, bo między krokami nie ma punktu, w którym budowa musiałaby stanąć · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: roadmapa · pytanie: czy roadmapa ma pozycję wdrożenia i czy sprawy D-001 (ochrona podglądu) i D-002 (wersja narzędzia wdrożenia) wchodzą do Prerequisites kawałka, skoro wdrożenie robi pierwsze „Wdrażamy” (technika) · rekomendacja: nie; roadmapa nie ma pozycji wdrożenia, a D-001 i D-002 zostają w rejestrze ograniczeń bez zmian, bo czyta je krok przygotowania wdrożenia; wpisanie ich do Prerequisites zablokowałoby budowę, która jest lokalna · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -119,5 +121,8 @@ Pytania podważające i odpowiedzi człowieka:
 | technologia | 76ba817b-ecd4-4e68-a491-c1e9ab4fc5f4 | 2026-12-11T07:21:47+00:00 | 79 | claude-sonnet-5-5 | 15 | 10411 | 493764 | 76810 | 86885 | 0.4608 | 76 | 3 | 0 | 0 | 0 | 37601 | 14 | 0 | high |
 | infrastruktura | 61d5cda1-57f6-4eda-a467-9be9feec5dd1 | 2026-12-11T07:23:15+00:00 | 139 | claude-sonnet-5-5 | 113571 | 26507 | 863856 | 81426 | 88140 | 0.6731 | 172 | 57 | 0 | 0 | 0 | 30355 | 32 | 0 | high |
 | szkielet | 6e59515b-0e62-4eb4-a305-de3bc29e4123 | 2026-12-11T07:25:43+00:00 | 235 | claude-sonnet-5-5 | 51 | 26538 | 2354597 | 100697 | 110771 | 0.9037 | 191 | 47 | 4 | 3 | 12 | 32169 | 52 | 0 | high |
+| roadmapa | 8785a088-bb53-45f6-b1f8-615eaeaff029 | 2026-12-11T07:29:45+00:00 | 47 | claude-sonnet-5-5 | 9 | 6336 | 225030 | 60665 | 70739 | 0.3285 | 46 | 1 | 0 | 0 | 0 | 33588 | 10 | 0 | high |
 
 ## Pierwszy kawałek
+
+- pierwsza-wersja-dziennika
