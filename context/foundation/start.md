@@ -157,3 +157,9 @@ Pytania podważające i odpowiedzi człowieka:
 - biblioteki systemowe przeglądarki testowej: jedno polecenie roota w terminalu Hostingera, bez niego testy ekranu nie przejdą
 
 Gotowa wiadomość po posiedzeniu dostępów: `zrób S-01`
+
+## Pytania do właściciela
+
+- zbędne pytania: 0
+- niepełne pytania: 2
+- decyzje z upoważnienia: 0
