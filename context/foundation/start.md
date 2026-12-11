@@ -74,6 +74,8 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: inne · krok: szkielet · pytanie: jakie polecenie wpisać do `## Testy w CI`, skoro aplikacja nie ma usług lokalnych (technika) · rekomendacja: `npm run test:uslugi`, które uruchamia pliki `test/uslugi/*.test.mjs` i dziś kończy się kodem 0 z komunikatem, że ich nie ma; sekcji `## Usługi testów` nie ma, bo nie ma usług · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: roadmapa · pytanie: na ile kawałków dzielimy pierwszą wersję, skoro opis nie ma części „Pierwsza wersja i następne kawałki” (technika) · rekomendacja: jeden kawałek (pierwsza wersja z opisu) z dwiema fazami, US-01 i US-02, bo między krokami nie ma punktu, w którym budowa musiałaby stanąć · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: roadmapa · pytanie: czy roadmapa ma pozycję wdrożenia i czy sprawy D-001 (ochrona podglądu) i D-002 (wersja narzędzia wdrożenia) wchodzą do Prerequisites kawałka, skoro wdrożenie robi pierwsze „Wdrażamy” (technika) · rekomendacja: nie; roadmapa nie ma pozycji wdrożenia, a D-001 i D-002 zostają w rejestrze ograniczeń bez zmian, bo czyta je krok przygotowania wdrożenia; wpisanie ich do Prerequisites zablokowałoby budowę, która jest lokalna · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan-testow · pytanie: ile ryzyk i na jakich warstwach ma mieć plan testów, skoro aplikacja ma jeden kawałek i dwa obliczenia (technika) · rekomendacja: siedem ryzyk (tempo, suma tygodnia, zapis po ponownym otwarciu, błędny wpis, ekran i zgodność z prototypem, uszkodzony zapis i wpis jako kod, wyciek danych); obliczenia w testach Node.js, przeglądarka tylko dla zapisu, układu, prototypu i ruchu sieciowego · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan-testow · pytanie: czy testy układu w przeglądarce biegną w dwóch rozdzielczościach, skoro aplikacja jest mała (technika) · rekomendacja: tak, Chromium w 1280×800 i 390×844 w obu krokach scenariusza, jak w PRD i `tech-stack.md` · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -109,6 +111,16 @@ Pytania podważające i odpowiedzi człowieka:
 
 - czas: 2026-12-11 07:19 · kto: człowiek · akceptacja: opis „Co zbuduję” · sha256: 507e35f4b5f8f25ef2f1829d09dd435bdb539e0212166193c44e57b2fbd841b0 · odpowiedź: „Akceptuję i buduj”
 
+## Programy kroków
+
+- git, `git --version`, działa
+- python3, `python3 --version`, działa
+- gitleaks, `gitleaks version`, działa
+- node, `node --version`, działa
+- npm, `npm --version`, działa
+- npm run verify, `npm run verify`, działa
+- playwright, `npx --no-install playwright --version`, działa
+
 ## Zatrzymania autopilota
 
 - czas: 2026-12-11 07:29 · krok: szkielet · powód: odmowa uprawnień: Bash: rm -rf /tmp/dz-klon && mkdir -p /tmp/dz-klon && git clone -q /tmp/przebieg-rozmowy-fo7k6vf9/grupa-1/projekty/dziennik-biegow /tmp/dz-klon/repo && ls -A /tmp/dz-klon/repo · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
@@ -122,6 +134,7 @@ Pytania podważające i odpowiedzi człowieka:
 | infrastruktura | 61d5cda1-57f6-4eda-a467-9be9feec5dd1 | 2026-12-11T07:23:15+00:00 | 139 | claude-sonnet-5-5 | 113571 | 26507 | 863856 | 81426 | 88140 | 0.6731 | 172 | 57 | 0 | 0 | 0 | 30355 | 32 | 0 | high |
 | szkielet | 6e59515b-0e62-4eb4-a305-de3bc29e4123 | 2026-12-11T07:25:43+00:00 | 235 | claude-sonnet-5-5 | 51 | 26538 | 2354597 | 100697 | 110771 | 0.9037 | 191 | 47 | 4 | 3 | 12 | 32169 | 52 | 0 | high |
 | roadmapa | 8785a088-bb53-45f6-b1f8-615eaeaff029 | 2026-12-11T07:29:45+00:00 | 47 | claude-sonnet-5-5 | 9 | 6336 | 225030 | 60665 | 70739 | 0.3285 | 46 | 1 | 0 | 0 | 0 | 33588 | 10 | 0 | high |
+| plan-testow | fbf4241f-6656-4d1a-ba31-48b68d24936b | 2026-12-11T07:30:43+00:00 | 97 | claude-sonnet-5-5 | 16 | 13034 | 425532 | 54551 | 64626 | 0.3911 | 92 | 24 | 1 | 1 | 3 | 29022 | 27 | 0 | high |
 
 ## Pierwszy kawałek
 
