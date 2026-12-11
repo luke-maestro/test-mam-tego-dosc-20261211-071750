@@ -1,1 +1,5 @@
 /.autopilot-local/
+
+# from prototyp
+node_modules/
+test-results/
