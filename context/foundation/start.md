@@ -64,6 +64,10 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: inne · krok: technologia · pytanie: czy zostajemy przy technologii zaakceptowanego prototypu (strona HTML, CSS i JavaScript bez budowania), skoro pasuje do całego projektu: jedna strona, bez serwera aplikacji, bez bazy, bez kont · rekomendacja: tak, zostajemy; platforma z serwerem i budowaniem wniosłaby części, których PRD nie potrzebuje · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: technologia · pytanie: czy dodajemy bibliotekę wyglądu, skoro opis wprost mówi „bez biblioteki wyglądu (jeden prosty ekran)” · rekomendacja: nie, wygląd z prototypu (ciemne tło, duże liczby, pomarańczowy przycisk) buduje własny arkusz stylów · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: technologia · pytanie: w jakim języku piszemy klienta testów przeglądarkowych Playwright 1.65.0 i testy obliczeń · rekomendacja: w JavaScripcie, razem z językiem projektu, testy obliczeń w Node.js · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: infrastruktura · pytanie: kto otwiera aplikację i jej podglądy, skoro opis mówi, że biega sama na swoim telefonie (widoczne) · rekomendacja: biegaczka na telefonie poza siecią prywatną, więc potrzebny jest zwykły adres w internecie, a podgląd zmian tylko dla właściciela i zaproszonych osób · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: infrastruktura · pytanie: gdzie ma działać aplikacja, skoro serwer Factory nie jest domyślnym wyborem, a strona jest statyczna i ma mieć podgląd zmian (widoczne) · rekomendacja: Cloudflare Workers z plikami statycznymi, plan darmowy, bez bazy i bez serwera aplikacji; Pages odpada, bo Cloudflare kieruje nowe projekty do Workers · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: infrastruktura · pytanie: czy produkcja ma być chroniona logowaniem, skoro opis mówi „bez kont i bez logowania”, a biegi zostają w przeglądarce telefonu (widoczne) · rekomendacja: nie; produkcja jest publiczna bez logowania (na serwerze są tylko pliki strony, żadnych biegów), a chroniony jest tylko podgląd zmian · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: infrastruktura · pytanie: czy do startu szkieletu potrzebne jest jakiekolwiek konto, skoro tryb lokalny jest mocno preferowany (technika) · rekomendacja: nie; szkielet i polecenie sprawdzające działają lokalnie bez kont, konto hostingu jest potrzebne dopiero do wdrożenia · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -90,7 +94,10 @@ Pytania podważające i odpowiedzi człowieka:
 
 ## Do decyzji na posiedzeniu
 
-- brak
+- Informacja na listę końcową: miejsce, w którym aplikacja będzie dostępna w internecie (decyzja agenta, bez nowych kont przed szkieletem)
+  - Opis: Dziennik biegów dostanie zwykły adres w internecie, który biegaczka otworzy na telefonie bez logowania; strona kosztuje 0 zł. Biegi zostają w przeglądarce jej telefonu, więc na tym adresie nie ma żadnych jej danych. Szkielet i sprawdzanie działają na komputerze bez żadnego konta; konto hostingu jest potrzebne dopiero przy pierwszym „Wdrażamy”. Podgląd zmian przed publikacją będzie dostępny tylko dla Ciebie i zaproszonych osób.
+  - Rekomendacja: wybrany hosting (Cloudflare, plan darmowy), konto zakładasz dopiero przy pierwszym „Wdrażamy”.
+  - Pytanie: czy zgadzasz się na ten wybór miejsca? Gotowa odpowiedź: „Zgadzam się na ten wybór.”
 
 ## Akceptacja
 
@@ -104,5 +111,6 @@ Pytania podważające i odpowiedzi człowieka:
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | prd | 5efdfe9d-8bd6-40c5-83d0-f4847d7c5732 | 2026-12-11T07:20:13+00:00 | 83 | claude-sonnet-5-5 | 11 | 11741 | 223951 | 58635 | 58637 | 0.3744 | 82 | 1 | 0 | 0 | 0 | 29312 | 13 | 0 | high |
 | technologia | 76ba817b-ecd4-4e68-a491-c1e9ab4fc5f4 | 2026-12-11T07:21:47+00:00 | 79 | claude-sonnet-5-5 | 15 | 10411 | 493764 | 76810 | 86885 | 0.4608 | 76 | 3 | 0 | 0 | 0 | 37601 | 14 | 0 | high |
+| infrastruktura | 61d5cda1-57f6-4eda-a467-9be9feec5dd1 | 2026-12-11T07:23:15+00:00 | 139 | claude-sonnet-5-5 | 113571 | 26507 | 863856 | 81426 | 88140 | 0.6731 | 172 | 57 | 0 | 0 | 0 | 30355 | 32 | 0 | high |
 
 ## Pierwszy kawałek
