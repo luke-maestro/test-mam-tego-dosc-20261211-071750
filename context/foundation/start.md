@@ -61,16 +61,36 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: zakres · krok: prd · pytanie: czy ekran i stany pierwszej wersji (domyślna dzisiejsza data, komunikaty o błędach pod formularzem, lista od najnowszego biegu, tempo zaokrąglone do pełnej sekundy) biorę z zaakceptowanego prototypu, skoro opis ich nie opisuje (widoczne) · rekomendacja: tak, z prototypu, bez zmyślonych biegów i dopisku „Prototyp” · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: prd · pytanie: jaki priorytet mają cztery wymagania PRD (wpis biegu, lista z tempem, suma tygodnia, zachowanie biegów po ponownym otwarciu), skoro opis ich nie ustala (widoczne) · rekomendacja: wszystkie must-have, bo każde wynika z kroku przykładu albo ograniczenia z opisu · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: prd · pytanie: jakie daty ma mieć test sumy tygodnia (krok 2), skoro suma dotyczy bieżącego tygodnia (technika) · rekomendacja: trzy daty z bieżącego tygodnia od poniedziałku do niedzieli, niezależnie od dnia, w którym biegnie test · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: technologia · pytanie: czy zostajemy przy technologii zaakceptowanego prototypu (strona HTML, CSS i JavaScript bez budowania), skoro pasuje do całego projektu: jedna strona, bez serwera aplikacji, bez bazy, bez kont · rekomendacja: tak, zostajemy; platforma z serwerem i budowaniem wniosłaby części, których PRD nie potrzebuje · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: technologia · pytanie: czy dodajemy bibliotekę wyglądu, skoro opis wprost mówi „bez biblioteki wyglądu (jeden prosty ekran)” · rekomendacja: nie, wygląd z prototypu (ciemne tło, duże liczby, pomarańczowy przycisk) buduje własny arkusz stylów · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: technologia · pytanie: w jakim języku piszemy klienta testów przeglądarkowych Playwright 1.65.0 i testy obliczeń · rekomendacja: w JavaScripcie, razem z językiem projektu, testy obliczeń w Node.js · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
 ## Wymagania komputera
 
+- git: `git --version` → 2.43.0 · wynik: spełnione
+- python3: `python3 --version` → 3.12.3 · wynik: spełnione
+- gitleaks: `gitleaks version` → 8.30.1 · wynik: spełnione
+- mise: `mise --version` → 2026.11.4 · wynik: spełnione
+- Node.js 24.24.0 (program języka projektu, razem z menedżerem pakietów npm; zapisany w `mise.toml`): `mise registry node` → core:node (bez roota), `mise latest node@24` → 24.24.0, `mise ls --installed node` → 24.24.0 jest już zainstalowany · wynik: spełnione
+- Playwright 1.65.0 z Chromium (testy ekranu w 1280×800 i 390×844, w kontenerze projektu bez roota): `PLAYWRIGHT_BROWSERS_PATH=/ms-playwright`, `ls /ms-playwright` → chromium-1254 i chromium_headless_shell-1254 są; pakiet Playwrighta 1.65.0 dodaje krok szkielet do projektu, zgodność wersji przeglądarki z pakietem sprawdzi pierwszy test · wynik: spełnione
+- usługi, które muszą działać: żadnych (bez serwera aplikacji, bez bazy, bez konta); sprawdzone przeglądem technologii z `tech-stack.md` · wynik: spełnione
+- port lokalnego podglądu strony i testów (4173): `cat /proc/net/tcp` (gniazda w stanie nasłuchu) → żaden port nie jest zajęty · wynik: spełnione
+- pamięć (ok. 1 GB na Chromium z testami): `free -m` → 7935 MB razem, 5549 MB dostępne · wynik: spełnione
+- dysk (ok. 1 GB na Node.js, pakiet Playwrighta i wyniki testów): `df -h` → 66 GB wolne w `/`, 2,9 GB wolne w folderze projektu · wynik: spełnione
+
 ## Sprawdzalność scenariusza
 
 ## Sprawdzenia przed posiedzeniem
 
+## Ścieżki na żywo
+
+- brak
+
 ## Do decyzji na posiedzeniu
+
+- brak
 
 ## Akceptacja
 
@@ -83,5 +103,6 @@ Pytania podważające i odpowiedzi człowieka:
 | Krok | Sesja | Początek | Czas (s) | Model | Wejście | Wyjście | Odczyt cache | Zapis cache | Największy kontekst | Koszt USD | Czas modelu (s) | Czas narzędzi (s) | Testy | Pełne testy | Czas testów (s) | Pierwszy kontekst | Obroty | Pomocnicy | Poziom |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | prd | 5efdfe9d-8bd6-40c5-83d0-f4847d7c5732 | 2026-12-11T07:20:13+00:00 | 83 | claude-sonnet-5-5 | 11 | 11741 | 223951 | 58635 | 58637 | 0.3744 | 82 | 1 | 0 | 0 | 0 | 29312 | 13 | 0 | high |
+| technologia | 76ba817b-ecd4-4e68-a491-c1e9ab4fc5f4 | 2026-12-11T07:21:47+00:00 | 79 | claude-sonnet-5-5 | 15 | 10411 | 493764 | 76810 | 86885 | 0.4608 | 76 | 3 | 0 | 0 | 0 | 37601 | 14 | 0 | high |
 
 ## Pierwszy kawałek
